@@ -55,10 +55,14 @@ create_symlink() {
     return 0
   fi
 
-  # Remove old target if it exists (file or wrong symlink)
-  if [ -e "$target_path" ] || [ -L "$target_path" ]; then
-    echo_info "Removing existing '$target_path'"
-    rm -rf "$target_path"
+  # A symlink pointing elsewhere holds no data: replace it.
+  # A real file or directory is moved aside, never deleted.
+  if [ -L "$target_path" ]; then
+    echo_info "Replacing existing symlink '$target_path'"
+    rm "$target_path"
+  elif [ -e "$target_path" ]; then
+    echo_info "Backing up existing '$target_path' to '$target_path.bak.$BACKUP_DATE'"
+    mv "$target_path" "$target_path.bak.$BACKUP_DATE"
   fi
 
   mkdir -p "$(dirname "$target_path")"
@@ -285,7 +289,6 @@ ZSH_PLUGINS=(
   "https://github.com/zsh-users/zsh-syntax-highlighting.git"
   "https://github.com/zsh-users/zsh-autosuggestions.git"
   "https://github.com/zsh-users/zsh-completions.git"
-  "https://github.com/zsh-users/zsh-history-substring-search.git"
 )
 
 # Install or update each plugin
@@ -365,6 +368,6 @@ echo_info "-------------------------------------------------"
 echo_success "Setup complete!"
 echo ""
 echo_info "Your Zsh shell is configured and ready to use with vi mode."
-echo_info "Nushell is the default tmux shell - run 'nu' to start standalone."
+echo_info "Nushell is also installed - run 'nu' to try it."
 echo ""
 echo_info "Restart your terminal to apply all changes."

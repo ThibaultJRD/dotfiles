@@ -243,17 +243,17 @@ Things you actually use, daily:
 
 **Pin the AI agent on a machine** — by default the helper picks
 `claude` then falls back to `opencode`. To force one, set `WT_AGENT`
-in the shell that launches tmux. For nushell (the default here), add
-to `~/.config/nushell/env.nu`:
-
-```nu
-$env.WT_AGENT = "opencode"
-```
-
-For zsh, add to `~/.zshrc`:
+in the shell that launches tmux. For zsh (the default here), add to
+`~/.zshrc`:
 
 ```sh
 export WT_AGENT=opencode
+```
+
+For nushell, add to `~/.config/nushell/env.nu`:
+
+```nu
+$env.WT_AGENT = "opencode"
 ```
 
 **Auto-copy of gitignored files is on by default** — every new worktree

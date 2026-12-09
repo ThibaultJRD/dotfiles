@@ -27,14 +27,17 @@ export PATH="$PATH:/opt/homebrew/opt/go/libexec/bin:$HOME/go/bin"
 ZSH_THEME=""
 
 # List of plugins for Oh My Zsh.
+# No history-substring-search: atuin (initialized below) owns the up arrow.
 plugins=(
   fzf
   sudo
-  zsh-completions
   zsh-syntax-highlighting
   zsh-autosuggestions
-  history-substring-search
 )
+
+# zsh-completions goes on fpath, not in plugins (unsupported upstream, see
+# zsh-users/zsh-completions#603). compinit itself runs in oh-my-zsh.sh.
+fpath+=${ZSH_CUSTOM:-$ZSH/custom}/plugins/zsh-completions/src
 
 # Load Oh My Zsh
 source $ZSH/oh-my-zsh.sh

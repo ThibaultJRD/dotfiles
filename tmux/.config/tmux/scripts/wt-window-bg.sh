@@ -1,27 +1,17 @@
 #!/usr/bin/env bash
-# prefix + W handler (background variant).
+# prefix + W handler (background variant). Runs inside `tmux display-popup`,
+# started in the current pane's directory.
 # Same session creation as wt-window-fg.sh, then sends an agent + task to the
 # AI window (index 3). Does NOT switch the client.
 #
-# Usage: wt-window-bg.sh <branch> [<task>]
+# Branch and task are read here rather than through tmux's command-prompt:
+# its %1/%2 substitution is not escaped, so a quote in the task (e.g.
+# "fix l'alignement") broke the run-shell command silently.
 
 set -euo pipefail
 
-branch="${1:-}"
-task="${2:-}"
-dir="${3:-}"
-
-if [[ -z "$branch" ]]; then
-  tmux display-message "wt-window-bg: branch name required"
-  exit 2
-fi
-
-if [[ -n "$dir" ]]; then
-  cd "$dir" || {
-    tmux display-message "wt-window-bg: cannot cd to $dir"
-    exit 2
-  }
-fi
+# Ctrl-C at the prompts cancels cleanly (popup closes).
+trap 'exit 0' INT
 
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   tmux display-message "🌿 wt: not a git repo - open a project first"
@@ -40,6 +30,10 @@ else
   exit 1
 fi
 
+read -erp "Branch: " branch
+[[ -z "$branch" ]] && exit 0
+read -erp "Task:   " task
+
 # New branch: create the worktree. Existing branch: worktrunk errors on
 # --create, so fall back to a plain switch. --base=@ branches off the current
 # worktree (ignored when the branch exists).
@@ -56,33 +50,27 @@ repo=$(basename "$repo_path")
 # Ensure the session exists and capture its resolved name (handles main vs WT).
 session=$(~/.config/worktrunk/scripts/wt-ensure-session.sh "$repo" "$branch" "$worktree_path")
 
-# Build the agent invocation. The default shell here is nushell, so we wrap
-# the task in double quotes (literal in both bash and nushell — nushell only
-# interpolates inside $"..." strings) and backslash-escape the four chars
-# that are special inside a double-quoted string in either shell.
-# Order matters: escape the backslash first.
+# Build the agent invocation for the session's shell (zsh). The task goes in
+# single quotes: nothing expands there, not even '!' — zsh runs history
+# expansion inside double quotes, so a task ending in "!" broke the command.
+# An embedded ' becomes '\''.
 if [[ -n "$task" ]]; then
-  esc=$task
-  esc=${esc//\\/\\\\}
-  esc=${esc//\"/\\\"}
-  esc=${esc//\$/\\\$}
-  esc=${esc//\`/\\\`}
+  esc=${task//\'/\'\\\'\'}
   if [[ $agent == "opencode" ]]; then
-    cmd="$agent run \"$esc\""
+    cmd="$agent run '$esc'"
   else
-    cmd="$agent \"$esc\""
+    cmd="$agent '$esc'"
   fi
 else
   cmd="$agent"
 fi
 
-# Wait for nushell's first prompt in window 3 before sending the agent
-# command. Without this, send-keys fires while nushell is still initializing
-# — the keys get echoed by the pty in cooked mode but discarded when
-# nushell switches to raw mode, so the agent never starts. Polling for the
-# starship prompt indicator is enough; ~4s is plenty even on cold start.
+# Wait for the shell's first prompt in window 3 before sending the agent
+# command, so the keys don't arrive while the shell is still initializing.
+# Polling for the prompt character (❯, starship in zsh and nushell's vi
+# insert indicator) is enough; ~4s is plenty even on cold start.
 for _ in {1..40}; do
-  if tmux capture-pane -t "=$session:3" -p 2>/dev/null | grep -q '>_'; then
+  if tmux capture-pane -t "=$session:3" -p 2>/dev/null | grep -q '❯'; then
     break
   fi
   sleep 0.1

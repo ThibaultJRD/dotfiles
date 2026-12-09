@@ -44,6 +44,7 @@ copy-ignored = "wt step copy-ignored"
 [step.copy-ignored]
 exclude = ["coverage/", ".turbo/"]
 
-# Kill the orphan tmux session when removing the worktree.
+# Kill the orphan tmux session when removing the worktree. The name must match
+# the one built by scripts/wt-ensure-session.sh ('/', '\' and '.' → '-').
 [post-remove]
-tmux-session = 'tmux kill-session -t "={{ repo }}/WT/{{ branch | sanitize }}" 2>/dev/null || true'
+tmux-session = 'tmux kill-session -t "={{ repo }}/WT/{{ branch | sanitize | replace(".", "-") }}" 2>/dev/null || true'

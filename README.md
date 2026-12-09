@@ -34,8 +34,8 @@ Open Kitty, run `tmux`, you're ready. The script backs up existing configs befor
 | Category | Tool | Description | Launch |
 |----------|------|-------------|--------|
 | **Terminal** | [Kitty](https://sw.kovidgoyal.net/kitty/) | GPU-accelerated terminal | `kitty` |
-| **Shell** | [Zsh](https://zsh.sourceforge.io/) + Oh My Zsh | System default shell | default |
-| **Shell** | [Nushell](https://www.nushell.sh/) | Structured data shell (tmux default) | `nu` |
+| **Shell** | [Zsh](https://zsh.sourceforge.io/) + Oh My Zsh | Default shell, tmux included | default |
+| **Shell** | [Nushell](https://www.nushell.sh/) | Structured data shell | `nu` |
 | **Prompt** | [Starship](https://starship.rs/) | Cross-shell prompt with vi mode indicators | auto |
 | **Multiplexer** | [Tmux](https://github.com/tmux/tmux) | Terminal multiplexer with 12+ plugins | `tmux` |
 | **Sessions** | [sesh](https://github.com/joshmedeski/sesh) | Smart tmux session manager with project layouts | `Prefix + o` |
@@ -128,16 +128,13 @@ Top-positioned, showing: **session name** | windows | **IP** | **CPU** | **RAM**
 
 ### 🐚 Default Shell
 
-Tmux launches **Nushell** by default. To switch to Zsh, edit `tmux/.config/tmux/tmux.conf`:
+Tmux launches your login shell (**Zsh**). To use Nushell instead, add to `tmux/.config/tmux/tmux.conf`:
 
 ```bash
-# Change this line:
 set -g default-command /opt/homebrew/bin/nu
-# To:
-set -g default-command /bin/zsh
 ```
 
-Then reload with `Prefix + r`.
+Then reload with `Prefix + r`. Note that `Prefix + W` quotes the agent's task for Zsh: a task containing `'` won't reach the agent intact under Nushell.
 
 ### 🔌 Tmux Plugins
 
@@ -195,6 +192,7 @@ Vi mode is enabled in both shells with cursor shape feedback.
 |-------|------------|-------------|
 | `ls` | `eza` (icons, git, colors) | Enhanced file listing |
 | `la` | `eza -la` (grouped dirs first) | All files with details |
+| `l` | Nushell's `ls` (catppuccin theme, ~20 ms) | Table view: name, type, size, relative date. Nushell flags (`-a`, `-l`, `-d`; `-h` is help) |
 
 ### Nushell only
 
@@ -203,7 +201,7 @@ Vi mode is enabled in both shells with cursor shape feedback.
 | `la` | `ls -a` (Nushell built-in) | All files |
 | `ll` | `eza -la` (grouped dirs first) | All files with details |
 
-### Git Aliases (Nushell only)
+### Git Aliases (Zsh + Nushell)
 
 | Alias | Command | Description |
 |-------|---------|-------------|
@@ -331,7 +329,7 @@ echo 'alias myalias="my command"' > ~/.config/zsh/conf.d/custom.zsh
 ### What `install.sh` Does
 
 1. Installs [Homebrew](https://brew.sh/) if missing
-2. Installs [Oh My Zsh](https://ohmyz.sh/) with plugins (syntax-highlighting, autosuggestions, completions, history-substring-search)
+2. Installs [Oh My Zsh](https://ohmyz.sh/) with plugins (syntax-highlighting, autosuggestions, completions)
 3. Runs `brew bundle` to install all packages from `Brewfile`
 4. Installs Rust toolchain and [Lazyprune](https://github.com/ThibaultJRD/lazyprune)
 5. Creates symlinks from dotfiles to `~/.config/` for each tool

@@ -42,7 +42,10 @@ is_main=$(wt list --format=json 2>/dev/null |
 if [[ "$is_main" == "true" ]]; then
   session="$repo"
 else
-  branch_sanitized=$(printf '%s' "$branch" | sed 's![/.]!-!g')
+  # Same as `{{ branch | sanitize | replace(".", "-") }}` in the worktrunk
+  # post-remove hook: '/' and '\' (worktrunk's sanitize) plus '.', which would
+  # clash with tmux's session:window.pane target syntax.
+  branch_sanitized=$(printf '%s' "$branch" | tr '/\\.' '---')
   session="$repo/WT/$branch_sanitized"
 fi
 

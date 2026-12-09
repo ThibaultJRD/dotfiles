@@ -26,7 +26,7 @@ worktree_path=$(jq -r '.path // empty' <<<"$result")
 [[ -z "$branch" || -z "$worktree_path" ]] && exit 0
 
 # repo name = basename of the main worktree path.
-repo=$(basename "$(wt list --format=json | jq -r '.[] | select(.is_main) | .path')")
+repo=$(basename "$(wt list --format=json | jq -r '.items[] | select(.worktree.main) | .worktree.path')")
 
 # Ensure the session exists and capture its resolved name (handles main vs WT).
 session=$(~/.config/worktrunk/scripts/wt-ensure-session.sh "$repo" "$branch" "$worktree_path")

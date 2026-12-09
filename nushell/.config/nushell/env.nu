@@ -53,6 +53,10 @@ $env.CARAPACE_BRIDGES = 'zsh,fish,bash,inshellisense'
 mkdir ~/.cache/carapace
 carapace _carapace nushell | save --force ~/.cache/carapace/init.nu
 
+# Worktrunk (lets `wt switch` cd the parent shell)
+mkdir ~/.cache/worktrunk
+^wt config shell init nu | save --force ~/.cache/worktrunk/init.nu
+
 # PATH configuration
 # Nushell uses $env.PATH which is a list of strings
 $env.PATH = (
