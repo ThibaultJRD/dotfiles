@@ -5,7 +5,8 @@
   Derived rule: every setting with a mauve foreground whose scope selects
   keyword.* or storage.* (regex anchors excluded) is set to pink + italic;
   the other keyword.*/storage.* settings get an explicit empty fontStyle so
-  operators (=, +, =>) don't inherit that italic.
+  operators (=, +, =>) don't inherit that italic. Functions (definitions and
+  calls) lose their italic, as in Neovim, so only keywords are italic.
   Used by bat (and delta) and, through a symlink, by yazi's code previews.
 -->
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -153,7 +154,7 @@
 			<key>settings</key>
 			<dict>
 				<key>fontStyle</key>
-				<string>italic</string>
+				<string></string>
 				<key>foreground</key>
 				<string>#89b4fa</string>
 			</dict>
@@ -166,7 +167,7 @@
 			<key>settings</key>
 			<dict>
 				<key>fontStyle</key>
-				<string>italic</string>
+				<string></string>
 				<key>foreground</key>
 				<string>#f9e2af</string>
 			</dict>
@@ -1034,7 +1035,7 @@
 			<key>settings</key>
 			<dict>
 				<key>fontStyle</key>
-				<string>italic</string>
+				<string></string>
 				<key>foreground</key>
 				<string>#94e2d5</string>
 			</dict>
@@ -1441,7 +1442,7 @@
 			<key>settings</key>
 			<dict>
 				<key>fontStyle</key>
-				<string>italic</string>
+				<string></string>
 				<key>foreground</key>
 				<string>#89dceb</string>
 			</dict>
@@ -1515,7 +1516,7 @@
 			<key>settings</key>
 			<dict>
 				<key>fontStyle</key>
-				<string>italic</string>
+				<string></string>
 				<key>foreground</key>
 				<string>#fab387</string>
 			</dict>
@@ -1860,7 +1861,7 @@
 			<key>settings</key>
 			<dict>
 				<key>fontStyle</key>
-				<string>italic</string>
+				<string></string>
 				<key>foreground</key>
 				<string>#89b4fa</string>
 			</dict>
@@ -2160,6 +2161,6 @@
 		</dict>
 	</array>
 	<key>uuid</key>
-	<string>eb1d9fc7-553f-4d01-b767-c89ef22734c1</string>
+	<string>45253cb2-3988-5e7a-8cd1-9e8f60a28354</string>
 </dict>
 </plist>
