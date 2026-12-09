@@ -2,8 +2,8 @@
 -- - keywords in pink italic (rendered with Victor Mono by kitty) instead of
 --   catppuccin's flat mauve; the only italics in code, with markdown emphasis;
 -- - tags red, attributes teal, strings yellow (catppuccin's green was too
---   close to teal); types sapphire, properties teal (where catppuccin uses
---   blue, yellow, green, yellow and lavender); parameters keep maroon;
+--   close to teal); types sapphire, properties teal, parameters mauve (where
+--   catppuccin uses blue, yellow, green, yellow, lavender and maroon);
 -- - peach current line number, like the prompt's accents.
 --
 -- Set as LazyVim's colorscheme as `catppuccin-mocha`, not `catppuccin`:
@@ -56,6 +56,9 @@ return {
           ["@module"] = { fg = colors.sky },
           ["@property"] = { fg = colors.teal },
           ["@variable.member"] = { fg = colors.teal },
+
+          -- Parameters: mauve, free since keywords went pink.
+          ["@variable.parameter"] = { fg = colors.mauve },
 
           -- URLs: keep the underline, drop the italic.
           ["@string.special.url"] = { fg = colors.blue, style = { "underline" } },

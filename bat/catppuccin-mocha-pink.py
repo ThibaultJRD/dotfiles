@@ -9,7 +9,7 @@ Catppuccin Mocha with TokyoNight's color logic, matching the Neovim setup
 - tags red, tag attributes teal, tag delimiters overlay2;
 - strings yellow (catppuccin's green was too close to teal);
 - types, classes and constructors sapphire, builtin types blue, properties
-  teal, namespaces sky; parameters keep catppuccin's maroon.
+  teal, namespaces sky, parameters mauve.
 
 Source: the tmTheme shipped with the catppuccin-mocha Yazi flavor (the
 catppuccin/bat theme). Run after that flavor is updated, then
@@ -55,6 +55,8 @@ RECOLOR = {
     "variable.object.property": TEAL,
     # Yellow like strings now: sky, as Neovim's modules.
     "entity.name.namespace": SKY,
+    # Mauve is free since keywords went pink.
+    "variable.parameter, meta.function.parameters": MAUVE,
 }
 
 # Upstream colors JS/TS properties together with constants: keep constants.
