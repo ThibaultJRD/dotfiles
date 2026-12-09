@@ -2,5 +2,17 @@
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
     "name": "catppuccin"
+  },
+  "animations": true,
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": false,
+    "thinking": "show",
+    "grouping": "auto"
+  },
+  "tabs": {
+    "mode": "auto",
+    "layout": "vertical",
+    "scope": "global"
   }
 }

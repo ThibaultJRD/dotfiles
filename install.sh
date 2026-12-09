@@ -261,6 +261,18 @@ if [ -f "$DOTFILES_DIR/.zshrc" ]; then
   backup_and_copy "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 fi
 
+# Copy agent rules for Claude Code, if it is installed. They must be real
+# files: Claude Code treats a symlink pointing outside the project as an
+# external import, and never loads it when it has a `paths:` frontmatter.
+# Re-run after editing them.
+AGENT_RULES_DIR="$DOTFILES_DIR/opencode/.config/opencode/rules"
+if [ -d "$HOME/.claude" ] && [ -d "$AGENT_RULES_DIR" ]; then
+  echo_info "Copying agent rules for Claude Code..."
+  for rule in "$AGENT_RULES_DIR"/*.md; do
+    backup_and_copy "$rule" "$HOME/.claude/rules/$(basename "$rule")"
+  done
+fi
+
 echo_success "All config files are linked."
 
 # 7. Build Caches

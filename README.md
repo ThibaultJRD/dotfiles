@@ -315,6 +315,24 @@ set -g @catppuccin_flavor 'your_flavor'
 echo 'alias myalias="my command"' > ~/.config/zsh/conf.d/custom.zsh
 ```
 
+### Agent instructions (opencode, Claude Code)
+
+Shared instructions live in `opencode/.config/opencode/`:
+
+| File | Content | opencode | Claude Code |
+|------|---------|----------|-------------|
+| `AGENTS.md` | General rules | global file | imported by `~/.claude/CLAUDE.md` (`@~/.config/opencode/AGENTS.md`) |
+| `rules/js-ts.md` | JS/TS rules | always loaded (`opencode.jsonc`) | copied to `~/.claude/rules/` by `install.sh`, loaded only for JS/TS files (`paths:` frontmatter) |
+| `AGENTS.local.md` | Machine-specific rules, gitignored | loaded when it exists | — |
+
+Re-run `./install.sh` after editing a file in `rules/`: Claude Code only scopes rules that are real files, not symlinks. Instructions that only apply on one machine (an employer's conventions, for instance) go in the gitignored `AGENTS.local.md`, so they never get committed:
+
+```bash
+$EDITOR ~/.config/opencode/AGENTS.local.md
+```
+
+Settings work the same way: shared ones (plugins, LSP, compaction…) are in `opencode.jsonc`, machine-specific ones (model, provider) in a gitignored `opencode.json` next to it. opencode loads both; keep their keys disjoint, since plugin lists from both files add up instead of replacing each other.
+
 ### Add new tools
 
 1. Add to `Brewfile`: `brew "your-tool"`
