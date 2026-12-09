@@ -45,6 +45,9 @@ brew "yq"
 brew "yarn"
 brew "zoxide"
 
+# Terminal
+cask "kitty"
+
 # Fonts (as Casks)
 # Note: Fonts are now in the default cask tap, no extra tap needed.
 cask "font-caskaydia-cove-nerd-font"
