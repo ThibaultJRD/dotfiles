@@ -192,6 +192,7 @@ Vi mode is enabled in both shells with cursor shape feedback.
 |-------|------------|-------------|
 | `ls` | `eza` (icons, git, colors) | Enhanced file listing |
 | `la` | `eza -la` (grouped dirs first) | All files with details |
+| `l` | Nushell's `ls` (catppuccin theme, ~20 ms) | Table view: name, type, size, relative date. Nushell flags (`-a`, `-l`, `-d`; `-h` is help) |
 
 ### Nushell only
 
