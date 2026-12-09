@@ -1,9 +1,9 @@
 -- Catppuccin Mocha with TokyoNight's color logic:
 -- - keywords in pink italic (rendered with Victor Mono by kitty) instead of
 --   catppuccin's flat mauve; the only italics in code, with markdown emphasis;
--- - tags red, attributes teal, strings green; types sapphire, properties
---   teal, parameters yellow (where catppuccin uses blue, yellow, yellow,
---   lavender and maroon);
+-- - tags red, attributes teal, strings yellow (catppuccin's green was too
+--   close to teal); types sapphire, properties teal (where catppuccin uses
+--   blue, yellow, green, yellow and lavender); parameters keep maroon;
 -- - peach current line number, like the prompt's accents.
 --
 -- Set as LazyVim's colorscheme as `catppuccin-mocha`, not `catppuccin`:
@@ -44,12 +44,18 @@ return {
           ["@tag.attribute"] = { fg = colors.teal },
           ["@tag.delimiter"] = { fg = colors.overlay2 },
 
-          -- Types, properties, parameters.
+          -- Strings, including href/src values in HTML.
+          String = { fg = colors.yellow },
+          ["@string.special.url.html"] = { fg = colors.yellow },
+
+          -- Types, constructors, properties, modules. Constructors and modules
+          -- were yellow, like strings now: sapphire and sky, as TokyoNight.
           Type = { fg = colors.sapphire },
           ["@type.builtin"] = { fg = colors.blue },
+          ["@constructor"] = { fg = colors.sapphire },
+          ["@module"] = { fg = colors.sky },
           ["@property"] = { fg = colors.teal },
           ["@variable.member"] = { fg = colors.teal },
-          ["@variable.parameter"] = { fg = colors.yellow },
 
           -- URLs: keep the underline, drop the italic.
           ["@string.special.url"] = { fg = colors.blue, style = { "underline" } },
