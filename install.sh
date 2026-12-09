@@ -289,7 +289,6 @@ ZSH_PLUGINS=(
   "https://github.com/zsh-users/zsh-syntax-highlighting.git"
   "https://github.com/zsh-users/zsh-autosuggestions.git"
   "https://github.com/zsh-users/zsh-completions.git"
-  "https://github.com/zsh-users/zsh-history-substring-search.git"
 )
 
 # Install or update each plugin
