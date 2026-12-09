@@ -273,8 +273,13 @@ Previews supported for: images (ImageMagick), videos (ffmpeg), PDFs (poppler), S
 **Catppuccin** across the entire stack:
 
 - **Mocha**: Kitty, Starship, Yazi, Lazygit, bat, btop, Atuin, Nushell
-- **Macchiato**: Tmux, fzf
-- **TokyoNight**: Neovim (LazyVim default — change in `nvim/lua/plugins/tokyonight.lua`)
+- **Macchiato**: Tmux, fzf — on purpose, so popups stand out
+- **TokyoNight Moon**: Neovim (LazyVim default — change in `nvim/lua/plugins/tokyonight.lua`)
+
+**Keywords in pink italic** (`const`, `if`, `return`…), rendered in Victor Mono:
+
+- **Code previews** — bat (and everything built on it: `cat`, fzf and sesh previews), delta in the worktree picker, Yazi previews and glow use **Catppuccin Mocha Pink**, Catppuccin Mocha with its mauve keywords turned pink italic: [`bat/.config/bat/themes/Catppuccin Mocha Pink.tmTheme`](bat/.config/bat/themes/). Yazi gets it through a local `catppuccin-mocha-pink` flavor that symlinks it.
+- **Neovim** — TokyoNight Moon does it natively. A Catppuccin Mocha setup with the same pink italic keywords is ready in `nvim/lua/plugins/catppuccin.lua`: try it with `:colorscheme catppuccin-mocha` (not `catppuccin`, which loads Neovim's built-in static port).
 
 **Vi mode** is enabled across all tools with cursor shape feedback:
 - Insert mode: beam cursor (`|`)

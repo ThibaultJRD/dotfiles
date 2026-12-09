@@ -108,10 +108,12 @@
         "color": "#89b4fa"
       },
       "keyword": {
-        "color": "#cba6f7"
+        "color": "#f5c2e7",
+        "italic": true
       },
       "keyword_reserved": {
-        "color": "#cba6f7"
+        "color": "#f5c2e7",
+        "italic": true
       },
       "keyword_namespace": {
         "color": "#f9e2af"

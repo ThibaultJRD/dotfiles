@@ -1,1 +1,5 @@
---theme="Catppuccin Mocha"
+# Catppuccin Mocha with keywords in pink italic (themes/, built into bat's
+# cache by `bat cache --build`, which install.sh runs). Also used by delta.
+--theme="Catppuccin Mocha Pink"
+# bat drops italics unless asked; kitty renders them in Victor Mono.
+--italic-text=always

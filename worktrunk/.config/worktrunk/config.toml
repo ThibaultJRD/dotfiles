@@ -4,10 +4,11 @@
 # .config/wt.toml. Project-specific dev servers, copy includes, etc. live in
 # the repo's .config/wt.toml (checked in there, not here).
 
-# Pipe the wt switch picker preview through delta so it picks up our
-# Catppuccin theme instead of the default git pager output.
+# Pipe the wt switch picker preview through delta, with the same theme as
+# bat (delta reads bat's theme cache; without --syntax-theme it would fall
+# back to Monokai Extended).
 [switch.picker]
-pager = "delta --paging=never --width=$COLUMNS"
+pager = "delta --paging=never --width=$COLUMNS --syntax-theme='Catppuccin Mocha Pink'"
 
 # Show LLM-generated branch summaries in `wt list --full` and the `wt switch`
 # picker's `summary` tab. The summary command is borrowed from
