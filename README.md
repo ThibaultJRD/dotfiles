@@ -34,8 +34,8 @@ Open Kitty, run `tmux`, you're ready. The script backs up existing configs befor
 | Category | Tool | Description | Launch |
 |----------|------|-------------|--------|
 | **Terminal** | [Kitty](https://sw.kovidgoyal.net/kitty/) | GPU-accelerated terminal | `kitty` |
-| **Shell** | [Zsh](https://zsh.sourceforge.io/) + Oh My Zsh | System default shell | default |
-| **Shell** | [Nushell](https://www.nushell.sh/) | Structured data shell (tmux default) | `nu` |
+| **Shell** | [Zsh](https://zsh.sourceforge.io/) + Oh My Zsh | Default shell, tmux included | default |
+| **Shell** | [Nushell](https://www.nushell.sh/) | Structured data shell | `nu` |
 | **Prompt** | [Starship](https://starship.rs/) | Cross-shell prompt with vi mode indicators | auto |
 | **Multiplexer** | [Tmux](https://github.com/tmux/tmux) | Terminal multiplexer with 12+ plugins | `tmux` |
 | **Sessions** | [sesh](https://github.com/joshmedeski/sesh) | Smart tmux session manager with project layouts | `Prefix + o` |
@@ -128,16 +128,13 @@ Top-positioned, showing: **session name** | windows | **IP** | **CPU** | **RAM**
 
 ### 🐚 Default Shell
 
-Tmux launches **Nushell** by default. To switch to Zsh, edit `tmux/.config/tmux/tmux.conf`:
+Tmux launches your login shell (**Zsh**). To use Nushell instead, add to `tmux/.config/tmux/tmux.conf`:
 
 ```bash
-# Change this line:
 set -g default-command /opt/homebrew/bin/nu
-# To:
-set -g default-command /bin/zsh
 ```
 
-Then reload with `Prefix + r`.
+Then reload with `Prefix + r`. Note that `Prefix + W` quotes the agent's task for Zsh: a task containing `'` won't reach the agent intact under Nushell.
 
 ### 🔌 Tmux Plugins
 

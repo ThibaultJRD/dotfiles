@@ -50,33 +50,27 @@ repo=$(basename "$repo_path")
 # Ensure the session exists and capture its resolved name (handles main vs WT).
 session=$(~/.config/worktrunk/scripts/wt-ensure-session.sh "$repo" "$branch" "$worktree_path")
 
-# Build the agent invocation. The default shell here is nushell, so we wrap
-# the task in double quotes (literal in both bash and nushell — nushell only
-# interpolates inside $"..." strings) and backslash-escape the four chars
-# that are special inside a double-quoted string in either shell.
-# Order matters: escape the backslash first.
+# Build the agent invocation for the session's shell (zsh). The task goes in
+# single quotes: nothing expands there, not even '!' — zsh runs history
+# expansion inside double quotes, so a task ending in "!" broke the command.
+# An embedded ' becomes '\''.
 if [[ -n "$task" ]]; then
-  esc=$task
-  esc=${esc//\\/\\\\}
-  esc=${esc//\"/\\\"}
-  esc=${esc//\$/\\\$}
-  esc=${esc//\`/\\\`}
+  esc=${task//\'/\'\\\'\'}
   if [[ $agent == "opencode" ]]; then
-    cmd="$agent run \"$esc\""
+    cmd="$agent run '$esc'"
   else
-    cmd="$agent \"$esc\""
+    cmd="$agent '$esc'"
   fi
 else
   cmd="$agent"
 fi
 
-# Wait for nushell's first prompt in window 3 before sending the agent
-# command. Without this, send-keys fires while nushell is still initializing
-# — the keys get echoed by the pty in cooked mode but discarded when
-# nushell switches to raw mode, so the agent never starts. Polling for the
-# starship prompt indicator is enough; ~4s is plenty even on cold start.
+# Wait for the shell's first prompt in window 3 before sending the agent
+# command, so the keys don't arrive while the shell is still initializing.
+# Polling for the prompt character (❯, starship in zsh and nushell's vi
+# insert indicator) is enough; ~4s is plenty even on cold start.
 for _ in {1..40}; do
-  if tmux capture-pane -t "=$session:3" -p 2>/dev/null | grep -q '>_'; then
+  if tmux capture-pane -t "=$session:3" -p 2>/dev/null | grep -q '❯'; then
     break
   fi
   sleep 0.1
