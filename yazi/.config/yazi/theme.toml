@@ -1,3 +1,6 @@
 [flavor]
-dark = "catppuccin-mocha"
-light = "catppuccin-mocha"
+# catppuccin-mocha-pink: the catppuccin-mocha flavor (symlinked flavor.toml)
+# with bat's "Catppuccin Mocha Pink" code highlighting (symlinked tmtheme.xml).
+# A flavor always uses its own tmtheme.xml, so syntect_theme can't do this.
+dark = "catppuccin-mocha-pink"
+light = "catppuccin-mocha-pink"

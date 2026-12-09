@@ -108,16 +108,19 @@
         "color": "#89b4fa"
       },
       "keyword": {
-        "color": "#cba6f7"
+        "color": "#f5c2e7",
+        "italic": true
       },
       "keyword_reserved": {
-        "color": "#cba6f7"
+        "color": "#f5c2e7",
+        "italic": true
       },
       "keyword_namespace": {
-        "color": "#f9e2af"
+        "color": "#f5c2e7",
+        "italic": true
       },
       "keyword_type": {
-        "color": "#f9e2af"
+        "color": "#89b4fa"
       },
       "operator": {
         "color": "#89dceb"
@@ -132,13 +135,13 @@
         "color": "#fab387"
       },
       "name_tag": {
-        "color": "#cba6f7"
+        "color": "#f38ba8"
       },
       "name_attribute": {
-        "color": "#f9e2af"
+        "color": "#94e2d5"
       },
       "name_class": {
-        "color": "#f9e2af"
+        "color": "#74c7ec"
       },
       "name_constant": {
         "color": "#f9e2af"
@@ -157,7 +160,7 @@
       },
       "literal_date": {},
       "literal_string": {
-        "color": "#a6e3a1"
+        "color": "#f9e2af"
       },
       "literal_string_escape": {
         "color": "#f5c2e7"

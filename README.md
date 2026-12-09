@@ -52,7 +52,7 @@ Open Kitty, run `tmux`, you're ready. The script backs up existing configs befor
 | **Viewer** | [eza](https://github.com/eza-community/eza) | Modern ls with icons | `ls` |
 | **Viewer** | [glow](https://github.com/charmbracelet/glow) | Markdown renderer | `glow` |
 | **Viewer** | [jq](https://github.com/jqlang/jq) / [yq](https://github.com/mikefarah/yq) | JSON / YAML processors | `jq`, `yq` |
-| **Viewer** | [delta](https://github.com/dandavison/delta) | Syntax-highlighted git diffs | auto |
+| **Viewer** | [delta](https://github.com/dandavison/delta) | Syntax-highlighted diffs in lazygit and the worktree picker | auto |
 | **Monitor** | [btop](https://github.com/aristocratos/btop) | System resource monitor | `btop` |
 | **Completions** | [Carapace](https://github.com/carapace-sh/carapace-bin) | Multi-shell completion engine | auto |
 | **Dev** | Node.js via [n](https://github.com/tj/n) | JavaScript runtime | `node` |
@@ -236,7 +236,7 @@ Built on [LazyVim](https://www.lazyvim.org/) with these additions:
 | [copilot.vim](https://github.com/github/copilot.vim) | GitHub Copilot |
 | [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) | Seamless tmux pane navigation |
 | [snacks.nvim](https://github.com/folke/snacks.nvim) | File picker with hidden files |
-| [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) | Colorscheme |
+| [catppuccin/nvim](https://github.com/catppuccin/nvim) | Colorscheme: Mocha, pink italic keywords (`:colorscheme tokyonight` still available) |
 
 `Ctrl+h/j/k/l` navigates between Neovim splits and tmux panes — same keybindings, zero context switch. `maplocalleader` is set to `ù`. ESLint and Prettier integration enabled.
 
@@ -272,9 +272,14 @@ Previews supported for: images (ImageMagick), videos (ffmpeg), PDFs (poppler), S
 
 **Catppuccin** across the entire stack:
 
-- **Mocha**: Kitty, Starship, Yazi, Lazygit, bat, btop, Atuin, Nushell
-- **Macchiato**: Tmux, fzf
-- **TokyoNight**: Neovim (LazyVim default — change in `nvim/lua/plugins/tokyonight.lua`)
+- **Mocha**: Kitty, Neovim, Starship, Yazi, Lazygit, bat, btop, Atuin, Nushell
+- **Macchiato**: Tmux, fzf — on purpose, so popups stand out
+
+**Code: Catppuccin colors, TokyoNight's logic.** Keywords (`const`, `if`, `return`…) in pink italic, rendered in Victor Mono, are the only italics besides markdown emphasis. Tags are red, tag attributes teal, strings yellow; types and constructors sapphire, properties teal, modules sky; parameters keep Catppuccin's maroon.
+
+- **Neovim** — `nvim/lua/plugins/catppuccin.lua`, set as LazyVim's colorscheme `catppuccin-mocha` (not `catppuccin`, which loads Neovim's built-in static port and ignores these settings).
+- **Code previews** — bat (and everything built on it: `cat`, fzf and sesh previews), delta in lazygit and the worktree picker, and Yazi previews use **Catppuccin Mocha Pink**, generated from Catppuccin's bat theme by [`bat/catppuccin-mocha-pink.py`](bat/catppuccin-mocha-pink.py) (re-run it after updating the Yazi flavor, then `bat cache --build`). Yazi gets it through a local `catppuccin-mocha-pink` flavor that symlinks it. delta shows the colors but no italics.
+- **glow** — the same colors in `glow/.config/glow/catppuccin-mocha.json`. Its code blocks use 256-color approximations, and builtin types (`string`, `number`) inherit the keywords' italic.
 
 **Vi mode** is enabled across all tools with cursor shape feedback:
 - Insert mode: beam cursor (`|`)
