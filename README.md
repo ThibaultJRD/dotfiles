@@ -326,6 +326,8 @@ Re-run `./install.sh` after editing a file in `rules/`: Claude Code only scopes 
 $EDITOR ~/.config/opencode/AGENTS.local.md
 ```
 
+Settings work the same way: shared ones (plugins, LSP, compaction…) are in `opencode.jsonc`, machine-specific ones (model, provider) in a gitignored `opencode.json` next to it. opencode loads both; keep their keys disjoint, since plugin lists from both files add up instead of replacing each other.
+
 ### Add new tools
 
 1. Add to `Brewfile`: `brew "your-tool"`

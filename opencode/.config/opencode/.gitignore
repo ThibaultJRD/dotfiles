@@ -1,3 +1,5 @@
 service.json
+# Machine-specific config (model, provider), merged with opencode.jsonc
+opencode.json
 # Machine-specific instructions, loaded by opencode.jsonc
 AGENTS.local.md

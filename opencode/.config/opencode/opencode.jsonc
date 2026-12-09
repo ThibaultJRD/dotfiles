@@ -1,5 +1,14 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  // Shared settings. Machine-specific ones (model, provider) go in a
+  // gitignored opencode.json next to this file: opencode loads both. Keep
+  // their keys disjoint (plugins from both files add up, they don't replace).
+  "update": "disable", // installed and upgraded by Homebrew (Brewfile)
+  "lsp": true,
+  "compaction": {
+    "auto": false,
+  },
+  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git"],
   // Loaded on top of AGENTS.md:
   // - rules/: language-specific rules, shared with Claude Code (install.sh
   //   copies them to ~/.claude/rules, where they only load for matching
