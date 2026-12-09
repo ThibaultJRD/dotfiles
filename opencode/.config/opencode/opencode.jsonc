@@ -1,0 +1,6 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Machine-specific rules (e.g. an employer's conventions), loaded on top of
+  // AGENTS.md when the file exists. Gitignored: never committed.
+  "instructions": ["~/.config/opencode/AGENTS.local.md"],
+}

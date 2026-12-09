@@ -310,6 +310,14 @@ set -g @catppuccin_flavor 'your_flavor'
 echo 'alias myalias="my command"' > ~/.config/zsh/conf.d/custom.zsh
 ```
 
+### Add machine-specific agent instructions
+
+opencode loads `~/.config/opencode/AGENTS.local.md` on top of the shared `AGENTS.md`, when it exists. The file is gitignored, so instructions that only apply on one machine (an employer's conventions, for instance) never get committed:
+
+```bash
+$EDITOR ~/.config/opencode/AGENTS.local.md
+```
+
 ### Add new tools
 
 1. Add to `Brewfile`: `brew "your-tool"`
