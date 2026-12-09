@@ -1,27 +1,17 @@
 #!/usr/bin/env bash
-# prefix + W handler (background variant).
+# prefix + W handler (background variant). Runs inside `tmux display-popup`,
+# started in the current pane's directory.
 # Same session creation as wt-window-fg.sh, then sends an agent + task to the
 # AI window (index 3). Does NOT switch the client.
 #
-# Usage: wt-window-bg.sh <branch> [<task>]
+# Branch and task are read here rather than through tmux's command-prompt:
+# its %1/%2 substitution is not escaped, so a quote in the task (e.g.
+# "fix l'alignement") broke the run-shell command silently.
 
 set -euo pipefail
 
-branch="${1:-}"
-task="${2:-}"
-dir="${3:-}"
-
-if [[ -z "$branch" ]]; then
-  tmux display-message "wt-window-bg: branch name required"
-  exit 2
-fi
-
-if [[ -n "$dir" ]]; then
-  cd "$dir" || {
-    tmux display-message "wt-window-bg: cannot cd to $dir"
-    exit 2
-  }
-fi
+# Ctrl-C at the prompts cancels cleanly (popup closes).
+trap 'exit 0' INT
 
 if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   tmux display-message "🌿 wt: not a git repo - open a project first"
@@ -39,6 +29,10 @@ else
   tmux display-message "wt-window-bg: no AI agent found (set WT_AGENT, install claude/opencode)"
   exit 1
 fi
+
+read -erp "Branch: " branch
+[[ -z "$branch" ]] && exit 0
+read -erp "Task:   " task
 
 # New branch: create the worktree. Existing branch: worktrunk errors on
 # --create, so fall back to a plain switch. --base=@ branches off the current
