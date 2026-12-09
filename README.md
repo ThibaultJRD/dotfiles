@@ -203,7 +203,7 @@ Vi mode is enabled in both shells with cursor shape feedback.
 | `la` | `ls -a` (Nushell built-in) | All files |
 | `ll` | `eza -la` (grouped dirs first) | All files with details |
 
-### Git Aliases (Nushell only)
+### Git Aliases (Zsh + Nushell)
 
 | Alias | Command | Description |
 |-------|---------|-------------|
@@ -331,7 +331,7 @@ echo 'alias myalias="my command"' > ~/.config/zsh/conf.d/custom.zsh
 ### What `install.sh` Does
 
 1. Installs [Homebrew](https://brew.sh/) if missing
-2. Installs [Oh My Zsh](https://ohmyz.sh/) with plugins (syntax-highlighting, autosuggestions, completions, history-substring-search)
+2. Installs [Oh My Zsh](https://ohmyz.sh/) with plugins (syntax-highlighting, autosuggestions, completions)
 3. Runs `brew bundle` to install all packages from `Brewfile`
 4. Installs Rust toolchain and [Lazyprune](https://github.com/ThibaultJRD/lazyprune)
 5. Creates symlinks from dotfiles to `~/.config/` for each tool
