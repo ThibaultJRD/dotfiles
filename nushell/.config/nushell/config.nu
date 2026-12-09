@@ -133,6 +133,9 @@ source ~/.zoxide.nu
 # Atuin (shell history sync)
 source ~/.local/share/atuin/init.nu
 
+# Worktrunk (lets `wt switch` cd the parent shell)
+source ~/.cache/worktrunk/init.nu
+
 # Carapace (advanced completions)
 source ~/.cache/carapace/init.nu
 
