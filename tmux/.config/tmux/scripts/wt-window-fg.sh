@@ -36,8 +36,8 @@ wt switch --create "$branch" --no-cd --base=@ 2>/dev/null ||
 # Resolve repo name (from main worktree path) and the new worktree path.
 read -r repo_path worktree_path <<<"$(wt list --format=json | jq -r --arg br "$branch" '
   [
-    (.[] | select(.is_main).path),
-    (.[] | select(.branch == $br).path)
+    (.items[] | select(.worktree.main).worktree.path),
+    (.items[] | select(.branch == $br).worktree.path)
   ] | @tsv')"
 repo=$(basename "$repo_path")
 
