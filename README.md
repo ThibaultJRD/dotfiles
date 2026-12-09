@@ -275,10 +275,11 @@ Previews supported for: images (ImageMagick), videos (ffmpeg), PDFs (poppler), S
 - **Mocha**: Kitty, Neovim, Starship, Yazi, Lazygit, bat, btop, Atuin, Nushell
 - **Macchiato**: Tmux, fzf — on purpose, so popups stand out
 
-**Keywords in pink italic** (`const`, `if`, `return`…), rendered in Victor Mono, instead of Catppuccin's mauve:
+**Code: Catppuccin colors, TokyoNight's logic.** Keywords (`const`, `if`, `return`…) in pink italic, rendered in Victor Mono, are the only italics besides markdown emphasis. Tags are red, tag attributes teal, strings green; types sapphire, properties teal, parameters yellow.
 
 - **Neovim** — `nvim/lua/plugins/catppuccin.lua`, set as LazyVim's colorscheme `catppuccin-mocha` (not `catppuccin`, which loads Neovim's built-in static port and ignores these settings).
-- **Code previews** — bat (and everything built on it: `cat`, fzf and sesh previews), delta in lazygit and the worktree picker, Yazi previews and glow use **Catppuccin Mocha Pink**: [`bat/.config/bat/themes/Catppuccin Mocha Pink.tmTheme`](bat/.config/bat/themes/). Yazi gets it through a local `catppuccin-mocha-pink` flavor that symlinks it. delta shows the colors but not italics.
+- **Code previews** — bat (and everything built on it: `cat`, fzf and sesh previews), delta in lazygit and the worktree picker, and Yazi previews use **Catppuccin Mocha Pink**, generated from Catppuccin's bat theme by [`bat/catppuccin-mocha-pink.py`](bat/catppuccin-mocha-pink.py) (re-run it after updating the Yazi flavor, then `bat cache --build`). Yazi gets it through a local `catppuccin-mocha-pink` flavor that symlinks it. delta shows the colors but no italics.
+- **glow** — the same colors in `glow/.config/glow/catppuccin-mocha.json`. Its code blocks use 256-color approximations, and builtin types (`string`, `number`) inherit the keywords' italic.
 
 **Vi mode** is enabled across all tools with cursor shape feedback:
 - Insert mode: beam cursor (`|`)
