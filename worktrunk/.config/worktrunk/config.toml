@@ -4,6 +4,11 @@
 # .config/wt.toml. Project-specific dev servers, copy includes, etc. live in
 # the repo's .config/wt.toml (checked in there, not here).
 
+# All worktrees in one place (~/Develop/worktrees/<repo>/<branch>) instead of
+# siblings of each repo. Not inside the repos: search, linters, test runners
+# and watchers would pick up the nested copies.
+worktree-path = "~/Develop/worktrees/{{ repo }}/{{ branch | sanitize }}"
+
 # Pipe the wt switch picker preview through delta, with the same theme as
 # bat (delta reads bat's theme cache; without --syntax-theme it would fall
 # back to Monokai Extended).

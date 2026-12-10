@@ -51,7 +51,9 @@ Branch: feat/signup-2fa
 Enter. Behind the scenes:
 
 1. `wt switch --create feat/signup-2fa --base=@` creates a new git worktree
-   at `~/Develop/acme-app.feat-signup-2fa`. `--base=@` means the new branch
+   at `~/Develop/worktrees/acme-app/feat-signup-2fa` (all worktrees live
+   under `~/Develop/worktrees`, see `worktree-path` in
+   `~/.config/worktrunk/config.toml`). `--base=@` means the new branch
    stacks on top of the current worktree's branch (the "branch off here"
    default for the tmux shortcut). Pass `--base=^` manually via
    `wt switch --create` if you'd rather start from the trunk.
