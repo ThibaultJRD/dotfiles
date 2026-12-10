@@ -11,8 +11,8 @@ doc says `prefix`, it means `Ctrl-s`.
 
 ## 9:00 — Landing on a project
 
-Open Kitty. Type `tmux` (or it auto-attaches if a server is already
-running).
+Open Kitty and type `tmux` (or `tmux a` to reattach to the sessions
+already running).
 
 The status bar appears at the top in catppuccin. You see no sessions
 yet. Press `prefix + o` to open the **sesh picker**:
@@ -78,7 +78,8 @@ While the agent is working on the feature, your tech lead pings: "Quick
 fix for the login CSS, button is misaligned below 400px". You don't
 want to stop the feature work.
 
-Press `prefix + W` (uppercase this time):
+Press `prefix + W` (uppercase this time). A popup asks for the branch,
+then the task:
 
 ```
 Branch: fix/login-button-align
@@ -93,11 +94,8 @@ You can confirm with the toast notification "🌿 worktree
 'fix/login-button-align' running claude in background session". Keep
 working on the feature.
 
-```
-sessions: │ acme-app │ acme-app/WT/feat-signup-2fa │ acme-app/WT/fix-login-button-align │
-```
-
-`prefix + o` won't show the WT sessions (filtered by default). To see
+Three sessions now exist: `acme-app`, `acme-app/WT/feat-signup-2fa` and
+`acme-app/WT/fix-login-button-align`. `prefix + o` won't show the WT sessions (filtered by default). To see
 them, press `Ctrl+W` inside the picker — that's the 🌿 worktrees-only
 mode.
 
@@ -112,8 +110,8 @@ Back in `feat/signup-2fa`. Whether you typed everything yourself or
 let `claude` do the heavy lifting, you want to see what changed.
 
 `prefix + 1` jumps to the `󰊢 git` window — lazygit is already running
-there. Stage hunks with `space`, scroll the diff, commit with `c`. `?`
-shows the full keymap.
+there, with syntax-highlighted diffs (delta). Stage hunks with `space`,
+scroll the diff, commit with `c`. `?` shows the full keymap.
 
 `prefix + 2` is the `󰅩 IDE` window: Neovim on top, a small terminal
 pane below. `Ctrl-h/j/k/l` switches between Neovim splits **and** tmux
@@ -144,7 +142,7 @@ inserted on the command line. Or `Ctrl-g` for a directory picker
 (zoxide-fzf integration).
 
 Forgot a command from yesterday? `Ctrl-r` opens **atuin**, full
-fuzzy-searchable history across machines.
+fuzzy-searchable history, filterable by directory, workspace or session.
 
 ---
 
@@ -161,8 +159,8 @@ automatically.
 
 The feature works. `prefix + 1` to the lazygit window. `P` pushes the
 branch (sets the upstream on first push). Switch to the local-branches
-panel and use lazygit's create-pull-request command — it shells out to
-`gh` and opens the PR in your browser.
+panel and use lazygit's create-pull-request command — it opens GitHub's
+new pull request page in your browser.
 
 Done. The PR is open on GitHub.
 
@@ -175,17 +173,22 @@ Back from lunch. Where did the bug-fix agent end up?
 `prefix + Tab` jumps to your last-used session — but you've moved
 around since this morning. Better: press `prefix + g` (go to
 worktree). A popup opens with worktrunk's native picker — branch list
-on the left, and a preview pane on the right with tabs:
+on the left, and a preview pane on the right with tabs (`Tab`, or
+`Alt-1` to `Alt-8`):
 
-- **HEAD±** — uncommitted changes diff.
+- **diff** — everything since the default branch: committed, staged,
+  unstaged and untracked changes.
+- **working** — uncommitted changes only.
+- **committed** — commits since the default branch.
 - **log** — recent commits.
-- **main…±** — what's changed since merge-base with the default branch.
 - **remote⇅** — ahead/behind versus upstream.
-- **summary** — LLM-generated branch summary (when enabled).
+- **summary** — LLM-generated branch summary.
+- **pr** / **comments** — the branch's pull request and its comment
+  thread, when it has one.
 
 Pick `fix/login-button-align`, Enter. tmux switches into the matching
-WT session, AI window. The agent has finished, sitting at a shell
-prompt. `prefix + 1` to lazygit, review the diff, push, open the PR —
+WT session, AI window. The agent is done and waiting for your next
+message. `prefix + 1` to lazygit, review the diff, push, open the PR —
 same flow as this morning.
 
 ---
@@ -233,6 +236,7 @@ Things you actually use, daily:
 | shell | `Ctrl-r` | atuin history search |
 | shell | `cd <fragment>` | zoxide jump (any visited dir) |
 | shell | `y` | yazi file manager |
+| shell | `l` | nushell's table `ls` (name, type, size, date) |
 | shell | `lg` | lazygit |
 | shell | `v` | nvim |
 | shell | `wt remove <br>` | remove worktree (after PR is merged on GitHub) |
@@ -243,11 +247,12 @@ Things you actually use, daily:
 
 **Pin the AI agent on a machine** — by default the helper picks
 `claude` then falls back to `opencode`. To force one, set `WT_AGENT`
-in the shell that launches tmux. For zsh (the default here), add to
-`~/.zshrc`:
+in the shell that launches tmux. For zsh (the default here), put it in a
+machine-local file in `~/.config/zsh/conf.d/` (`~/.zshrc` itself is
+overwritten by `install.sh`):
 
 ```sh
-export WT_AGENT=opencode
+echo 'export WT_AGENT=opencode' > ~/.config/zsh/conf.d/local.zsh
 ```
 
 For nushell, add to `~/.config/nushell/env.nu`:
@@ -259,7 +264,8 @@ $env.WT_AGENT = "opencode"
 **Auto-copy of gitignored files is on by default** — every new worktree
 inherits the main worktree's `.env`, IDE state, `node_modules`, caches,
 etc. via `wt step copy-ignored` in `[[post-start]]`. APFS reflinks make
-this near-free on macOS. To **exclude** specific paths globally, add to
+this near-free on macOS. The shared config already skips `coverage/` and
+`.turbo/`; to **exclude** more paths globally, extend that list in
 `~/.config/worktrunk/config.toml`:
 
 ```toml
