@@ -5,13 +5,14 @@
 [![Shell](https://img.shields.io/badge/Shell-Zsh%20%7C%20Nushell-green.svg)](https://www.zsh.org/)
 [![Theme](https://img.shields.io/badge/Theme-Catppuccin-pink.svg)](https://github.com/catppuccin)
 
-<p>
-  <img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/palette/macchiato.png" width="400" />
-</p>
+<img alt="tmux session of a git worktree: Neovim on a TSX file with the Catppuccin theme, and the shell below" src="docs/screenshot.png" />
 
-<img width="476" alt="Terminal screenshot" src="https://github.com/user-attachments/assets/c149ee55-8844-40d3-a833-a63e136217a2" />
+Automated macOS terminal setup — tmux, Neovim, and 40+ CLI tools with a consistent Catppuccin theme.
 
-Automated macOS terminal setup — tmux, neovim, and 40+ CLI tools with a consistent Catppuccin theme.
+- **Parallel AI agents** — `Prefix + W` creates a git worktree with its own tmux session and starts Claude Code or opencode on a task in the background. `Prefix + g` jumps between worktrees, `Prefix + X` removes one and its session. Built on [worktrunk](https://github.com/max-sixty/worktrunk).
+- **A ready session per project** — pick any repo in the [sesh](https://github.com/joshmedeski/sesh) picker and get lazygit, Neovim and an AI window, laid out.
+- **One code theme everywhere** — Catppuccin with TokyoNight's color logic and pink italic keywords, in Neovim and in every code preview (bat, fzf, delta, Yazi, glow).
+- **Shared agent instructions** — one `AGENTS.md` for opencode and Claude Code, with machine-local overrides that never get committed.
 
 **New to this setup?** Start with [`docs/workflow.md`](docs/workflow.md) — a hands-on guide for tmux, sesh, and worktrunk.
 
@@ -25,7 +26,7 @@ cd dotfiles
 ./install.sh
 ```
 
-Open Kitty, run `tmux`, you're ready. The script backs up existing configs before making changes.
+Open Kitty, run `tmux`, you're ready. The script installs the Homebrew packages from the `Brewfile` and replaces `~/.zshrc`; existing configs are backed up first (see [Installation Details](#-installation-details)).
 
 ---
 
@@ -67,7 +68,7 @@ Open Kitty, run `tmux`, you're ready. The script backs up existing configs befor
 
 ## 🖥️ Tmux — The Core Workflow
 
-Tmux is the hub of this setup. Everything runs inside it: sessions persist across restarts, panes navigate seamlessly into Neovim, and the status bar monitors your system.
+Tmux is the hub of this setup. Everything runs inside it: sessions survive closing the terminal, panes navigate seamlessly into Neovim, and the status bar monitors your system.
 
 ### 🚀 Getting Started
 
@@ -95,6 +96,8 @@ The **prefix** is `Ctrl+s` — all tmux shortcuts start with it. Press `Prefix +
 Sessions are managed by [sesh](https://github.com/joshmedeski/sesh). Connecting to a git repo automatically creates a 3-window layout (lazygit, nvim+terminal, AI terminal). Non-git directories get a simple terminal. The `sesh.toml` config is in `sesh/.config/sesh/`.
 
 **Worktrees get their own sessions too**, with the same 3-window layout. They are named `<repo>/WT/<branch>` so they group visually under the parent repo, and they are filtered out of the default `Prefix + o` view — press `Ctrl+W` (🌿) inside the picker for a worktrees-only view across all repos. See [`docs/workflow.md`](docs/workflow.md) for the full flow.
+
+<img alt="sesh picker in the worktrees view: two worktree sessions, with a live preview of the selected one" src="docs/sesh-worktrees.png" />
 
 ### 🪟 Windows and Panes
 
@@ -236,35 +239,25 @@ Built on [LazyVim](https://www.lazyvim.org/) with these additions:
 | [copilot.vim](https://github.com/github/copilot.vim) | GitHub Copilot |
 | [vim-tmux-navigator](https://github.com/christoomey/vim-tmux-navigator) | Seamless tmux pane navigation |
 | [snacks.nvim](https://github.com/folke/snacks.nvim) | File picker with hidden files |
+| [yazi.nvim](https://github.com/mikavilpas/yazi.nvim) | Yazi in a float: `-` at the current file, `<leader>cw` at the working directory |
+| [neotest](https://github.com/nvim-neotest/neotest) | Test runner, with Vitest and Jest adapters |
+| [flutter-tools.nvim](https://github.com/nvim-flutter/flutter-tools.nvim) | Flutter / Dart tooling |
 | [catppuccin/nvim](https://github.com/catppuccin/nvim) | Colorscheme: Mocha, pink italic keywords (`:colorscheme tokyonight` still available) |
 
-`Ctrl+h/j/k/l` navigates between Neovim splits and tmux panes — same keybindings, zero context switch. `maplocalleader` is set to `ù`. ESLint and Prettier integration enabled.
+Plus [LazyVim extras](nvim/.config/nvim/lazyvim.json) for TypeScript, Go, Rust, Tailwind, Prisma, Docker, SQL and more, Copilot Chat, debugging (DAP) and testing.
+
+`Ctrl+h/j/k/l` navigates between Neovim splits and tmux panes — same keybindings, zero context switch. `maplocalleader` is set to `ù`. ESLint, Prettier and Biome integration enabled.
 
 ---
 
 ## 📁 File Management — Yazi
 
-Launch with `y`. Uses vim-style keybindings:
+Launch with `y`; on exit, the shell `cd`s to the last directory you browsed. Vim-style [default keybindings](https://yazi-rs.github.io/docs/quick-start), plus:
 
-| Key | Action |
-|-----|--------|
-| `h/j/k/l` | Navigate |
-| `Enter` | Open file |
-| `y / x / p` | Copy / Cut / Paste |
-| `d` | Move to trash |
-| `D` | Permanent delete |
-| `a` | Create file/directory |
-| `r` | Rename |
-| `s` | Search by name (fd) |
-| `S` | Search by content (rg) |
-| `z` | Jump with fzf |
-| `Z` | Jump with zoxide |
-| `Space` | Select / deselect |
-| `t` | New tab |
-| `.` | Toggle hidden files |
-| `w` | Task manager |
+- `l`, `Enter` and `→` enter a directory or open a file ([smart-enter](https://github.com/yazi-rs/plugins/tree/main/smart-enter.yazi))
+- hidden files shown by default (`.` toggles them)
 
-Previews supported for: images (ImageMagick), videos (ffmpeg), PDFs (poppler), SVGs (resvg), archives (7zip), code (bat with syntax highlighting).
+Previews supported for: images (ImageMagick), videos (ffmpeg), PDFs (poppler), SVGs (resvg), archives (7zip), and code, with the same theme as bat.
 
 ---
 
@@ -287,7 +280,7 @@ Previews supported for: images (ImageMagick), videos (ffmpeg), PDFs (poppler), S
 
 **Nerd Fonts** installed:
 - **CaskaydiaCove** — primary font (Cascadia Code with Nerd Font icons)
-- **VictorMono** — italic font for code comments
+- **VictorMono** — italic font (code keywords)
 - **JetBrains Mono NL** — symbol fallback
 - **Symbols Only** — icon-only fallback
 
@@ -351,15 +344,18 @@ Settings work the same way: shared ones (plugins, LSP, compaction…) are in `op
 
 ### What `install.sh` Does
 
-1. Installs [Homebrew](https://brew.sh/) if missing
-2. Installs [Oh My Zsh](https://ohmyz.sh/) with plugins (syntax-highlighting, autosuggestions, completions)
-3. Runs `brew bundle` to install all packages from `Brewfile`
-4. Installs Rust toolchain and [Lazyprune](https://github.com/ThibaultJRD/lazyprune)
-5. Creates symlinks from dotfiles to `~/.config/` for each tool
-6. Installs Node.js LTS via `n`, Bun, and Atuin
-7. Builds bat syntax theme cache
+1. Installs [Homebrew](https://brew.sh/) if missing, and [Oh My Zsh](https://ohmyz.sh/)
+2. Runs `brew bundle` to install all packages from `Brewfile`
+3. Installs the Rust toolchain and [Lazyprune](https://github.com/ThibaultJRD/lazyprune)
+4. Links configs:
+   - symlinks each tool's config into `~/.config/`, and the Zsh modules into `~/.config/zsh/conf.d/`
+   - copies `.zshrc` to `~/.zshrc`, showing the diff with the previous one
+   - copies the agent rules to `~/.claude/rules/` if Claude Code is installed
+5. Builds the bat cache (syntax themes)
+6. Installs or updates the Zsh plugins (syntax-highlighting, autosuggestions, completions) and the tmux plugins (TPM)
+7. Installs Node.js LTS via `n`, Bun, and Atuin
 
-Existing config files are backed up with a timestamp suffix before symlinking.
+Existing config files and directories are moved to `<path>.bak.<date>` before being replaced.
 
 ### Reinstall
 
