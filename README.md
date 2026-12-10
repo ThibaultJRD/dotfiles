@@ -5,6 +5,10 @@
 [![Shell](https://img.shields.io/badge/Shell-Zsh%20%7C%20Nushell-green.svg)](https://www.zsh.org/)
 [![Theme](https://img.shields.io/badge/Theme-Catppuccin-pink.svg)](https://github.com/catppuccin)
 
+<p>
+  <img src="https://raw.githubusercontent.com/catppuccin/catppuccin/main/assets/palette/macchiato.png" width="400" />
+</p>
+
 <img alt="tmux session of a git worktree: Neovim on a TSX file with the Catppuccin theme, and the shell below" src="docs/screenshot.png" />
 
 Automated macOS terminal setup — tmux, Neovim, and 40+ CLI tools with a consistent Catppuccin theme.
