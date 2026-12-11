@@ -1,6 +1,7 @@
 -- Catppuccin Mocha with TokyoNight's color logic:
 -- - keywords in pink italic (rendered with Victor Mono by kitty) instead of
---   catppuccin's flat mauve; the only italics in code, with markdown emphasis;
+--   catppuccin's flat mauve; the only italics, with markdown emphasis (the
+--   UI too: diagnostics, tabs, notifications are upright);
 -- - tags red, attributes teal, strings yellow (catppuccin's green was too
 --   close to teal); types sapphire, properties teal, parameters mauve (where
 --   catppuccin uses blue, yellow, green, yellow, lavender and maroon);
@@ -11,9 +12,8 @@
 -- this plugin and ignores the settings below. TokyoNight stays installed:
 -- `:colorscheme tokyonight` to compare.
 --
--- custom_highlights are deep-merged into catppuccin's own definitions, so an
--- empty `style` can't remove a style: drop italics through `styles` instead,
--- or list the styles to keep.
+-- custom_highlights are deep-merged into catppuccin's own definitions; a
+-- `style` list replaces the default one, so `style = {}` drops its italic.
 return {
   {
     "catppuccin/nvim",
@@ -23,6 +23,10 @@ return {
       styles = {
         comments = {},
         miscs = {}, -- tag attributes, modules, bash builtins
+      },
+      -- Diagnostics (end-of-line messages and signs) are italic by default.
+      lsp_styles = {
+        virtual_text = { errors = {}, hints = {}, warnings = {}, information = {}, ok = {} },
       },
       custom_highlights = function(colors)
         local keyword = { fg = colors.pink, style = { "italic" } }
@@ -65,6 +69,17 @@ return {
           ["@markup.link.url"] = { fg = colors.blue, style = { "underline" } },
 
           CursorLineNr = { fg = colors.peach, style = { "bold" } },
+
+          -- UI text catppuccin italicizes: command-line errors,
+          -- notification titles, dashboard footer.
+          ErrorMsg = { style = { "bold" } },
+          NoiceCmdlineIcon = { style = {} },
+          SnacksDashboardFooter = { style = {} },
+          SnacksNotifierTitleError = { style = {} },
+          SnacksNotifierTitleWarn = { style = {} },
+          SnacksNotifierTitleInfo = { style = {} },
+          SnacksNotifierTitleDebug = { style = {} },
+          SnacksNotifierTitleTrace = { style = {} },
         }
       end,
     },
@@ -72,5 +87,16 @@ return {
   {
     "LazyVim/LazyVim",
     opts = { colorscheme = "catppuccin-mocha" },
+  },
+  {
+    -- Tabs: the current buffer is bold italic by default. Runs after
+    -- LazyVim's own catppuccin hook, which sets the same highlights.
+    "akinsho/bufferline.nvim",
+    optional = true,
+    opts = function(_, opts)
+      if (vim.g.colors_name or ""):find("catppuccin") then
+        opts.highlights = require("catppuccin.special.bufferline").get_theme({ styles = { "bold" } })
+      end
+    end,
   },
 }
